@@ -3,234 +3,409 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dorian Álvarez — Portafolio</title>
+  <title>Dorian Álvarez — CV</title>
+
+  <!-- Precarga de Google Fonts para evitar FOUT (flash de texto sin estilo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  <!-- Inter: fuente sans-serif del cuerpo | JetBrains Mono: etiquetas y código -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- NAV -->
+  <!-- Barra de progreso de scroll (se anima con JS según el porcentaje de página recorrida) -->
+  <div id="progress"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVEGACIÓN FIJA
+       El scrollspy en script.js añade la clase .active
+       al enlace de la sección visible.
+  ═══════════════════════════════════════════════ -->
   <nav class="nav">
-    <span class="nav-logo">DA</span>
+    <!-- Iniciales del autor como logo minimalista -->
+    <span class="nav-brand">DA</span>
+
     <ul class="nav-links">
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#perfil">Perfil</a></li>
+      <li><a href="#habilidades">Stack</a></li>
       <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#experiencia">Experiencia</a></li>
-      <li><a href="#chat">Chat IA</a></li>
+      <li><a href="#chat">IA</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero" id="inicio">
-    <div class="hero-noise"></div>
-    <div class="hero-content">
-      <p class="hero-tag">// Ing. Sistemas · UNA · CR</p>
-      <h1 class="hero-title">
-        Dorian<br />
-        <span class="hero-title-accent">Álvarez</span>
-      </h1>
-      <p class="hero-sub">Desarrollador web & soporte técnico.<br />3er año · disponible part-time.</p>
-      <a href="#chat" class="btn-primary">Pregúntale a la IA sobre mí →</a>
-    </div>
-    <div class="hero-badge">
-      <span>Open to work</span>
-    </div>
-  </section>
+  <!-- ═══════════════════════════════════════════════
+       HERO — pantalla completa de bienvenida
+       Estructura: nombre + descripción a la izquierda,
+       panel de datos rápidos a la derecha.
+  ═══════════════════════════════════════════════ -->
+  <header class="hero" id="inicio">
 
-  <!-- SOBRE MÍ -->
-  <section class="section" id="sobre-mi">
-    <div class="container">
-      <div class="section-label">01 — Perfil</div>
-      <div class="about-grid">
-        <div class="about-text">
-          <h2>Hola, soy Dorian.</h2>
-          <p>
-            Estudiante de 3er año de Ingeniería en Sistemas de Información en la
-            <strong>Universidad Nacional (UNA)</strong>. Tengo conocimientos en redes,
-            soporte técnico, sistemas operativos y desarrollo web.
-          </p>
-          <p>
-            Responsable, organizado y con buena disposición para el trabajo en equipo.
-            Disponible para trabajo a <strong>tiempo parcial en horario flexible</strong>.
-          </p>
-          <div class="about-pills">
-            <span class="pill">📍 Alajuela, CR</span>
-            <span class="pill">🌐 Español · Inglés</span>
-            <span class="pill">🪪 Licencia A2</span>
+    <!-- Grid interno: hero-inner (izquierda) + hero-side (derecha) -->
+    <div class="hero-grid">
+
+      <!-- Columna principal: tag de contexto, nombre, descripción y CTA -->
+      <div class="hero-inner">
+        <span class="hero-eyebrow">Ing. Sistemas · UNA · Costa Rica</span>
+        <h1 class="hero-name">
+          Dorian<br>
+          <!-- <em> sin cursiva — solo aplica un color más tenue al apellido -->
+          <em>Álvarez</em>
+        </h1>
+        <p class="hero-desc">Desarrollador web &amp; soporte técnico.<br>3.er año · disponible part-time.</p>
+        <!-- CTA que lleva a la sección del chat de IA -->
+        <a href="#chat" class="cta">Pregúntale a la IA sobre mí →</a>
+      </div>
+
+      <!-- Panel lateral con datos rápidos del CV -->
+      <div class="hero-side">
+        <div class="hero-panel">
+
+          <!-- Estado de disponibilidad con punto pulsante verde -->
+          <div class="hp-row">
+            <span class="hp-key">Estado</span>
+            <span class="hp-val">
+              <!-- .pulse crea el punto verde; ::after genera el anillo animado -->
+              <span class="pulse"></span>Disponible
+            </span>
           </div>
-        </div>
-        <div class="about-card">
-          <div class="card-line"><span class="cl-key">nombre</span><span class="cl-val">"Dorian Álvarez López"</span></div>
-          <div class="card-line"><span class="cl-key">rol</span><span class="cl-val">"Estudiante Ing. Sistemas"</span></div>
-          <div class="card-line"><span class="cl-key">año</span><span class="cl-val">3</span></div>
-          <div class="card-line"><span class="cl-key">email</span><span class="cl-val">"dorian.alvarez.lopez05@gmail.com"</span></div>
-          <div class="card-line"><span class="cl-key">tel</span><span class="cl-val">"+506 7074-0718"</span></div>
-          <div class="card-line"><span class="cl-key">disponible</span><span class="cl-bool">true</span></div>
+
+          <div class="hp-row">
+            <span class="hp-key">Carrera</span>
+            <span class="hp-val">Ing. Sistemas · UNA</span>
+          </div>
+
+          <div class="hp-row">
+            <span class="hp-key">Año</span>
+            <span class="hp-val">3.er año</span>
+          </div>
+
+          <div class="hp-row">
+            <span class="hp-key">Lugar</span>
+            <span class="hp-val">Alajuela, CR</span>
+          </div>
+
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- HABILIDADES -->
-  <section class="section section-dark" id="habilidades">
-    <div class="container">
-      <div class="section-label light">02 — Stack</div>
-      <h2 class="section-title light">Habilidades técnicas</h2>
+    <!-- Indicador de scroll animado con rebote (CSS keyframes bounce) -->
+    <div class="scroll-hint">↓</div>
 
-      <div class="skills-grid">
-        <div class="skill-block">
-          <h3>⚡ Lenguajes</h3>
-          <div class="skill-tags">
-            <span>Java</span><span>Python</span><span>C++</span>
-            <span>PHP</span><span>HTML</span><span>JavaScript</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <h3>🧩 Frameworks</h3>
-          <div class="skill-tags">
-            <span>Laravel</span><span>React</span><span>Angular</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <h3>🌐 Redes</h3>
-          <div class="skill-tags">
-            <span>TCP/IP</span><span>DHCP</span><span>DNS</span>
-            <span>LAN/WAN</span><span>Cisco</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <h3>🗄️ Datos & OS</h3>
-          <div class="skill-tags">
-            <span>SQL</span><span>MySQL</span><span>Windows</span><span>Linux</span>
-          </div>
-        </div>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECCIÓN 01 — PERFIL
+       Presentación personal y datos de contacto.
+       data-num="01" genera el número decorativo de
+       fondo mediante el pseudo-elemento ::before en CSS.
+  ═══════════════════════════════════════════════ -->
+  <section class="section" id="perfil">
+    <div class="section-inner">
+
+      <!-- Columna izquierda: número y etiqueta de sección -->
+      <aside class="section-aside">
+        <span class="section-num">01</span>
+        <span class="section-label">Perfil</span>
+      </aside>
+
+      <!-- Columna derecha: contenido de la sección -->
+      <div class="section-body" data-num="01">
+        <h2 class="section-heading">Hola, soy Dorian.</h2>
+
+        <!-- Párrafos de presentación personal -->
+        <p>
+          Estudiante de 3.er año de <strong>Ingeniería en Sistemas de Información</strong> en la
+          Universidad Nacional (UNA). Tengo conocimientos en redes, soporte técnico, sistemas
+          operativos y desarrollo web.
+        </p>
+        <p>
+          Responsable, organizado y con buena disposición para el trabajo en equipo.
+          Disponible para trabajo a <strong>tiempo parcial en horario flexible</strong>.
+        </p>
+
+        <!-- Lista de datos personales con etiqueta/valor en dos columnas -->
+        <ul class="meta-list">
+          <li><span class="meta-key">Ubicación</span><span>Alajuela, Costa Rica</span></li>
+          <!-- href="mailto:" abre el cliente de correo del usuario -->
+          <li><span class="meta-key">Email</span><a href="mailto:dorian.alvarez.lopez05@gmail.com">dorian.alvarez.lopez05@gmail.com</a></li>
+          <!-- href="tel:" permite llamar directamente desde móvil -->
+          <li><span class="meta-key">Teléfono</span><a href="tel:+50670740718">+506 7074-0718</a></li>
+          <li><span class="meta-key">Idiomas</span><span>Español nativo · Inglés intermedio</span></li>
+          <li><span class="meta-key">Licencia</span><span>Tipo A2 · vehículo propio</span></li>
+        </ul>
       </div>
 
-      <div class="cert-badge">
-        🏅 Certificación — <strong>Cisco Networking Basics</strong> · Cisco Networking Academy
-      </div>
     </div>
   </section>
 
-  <!-- PROYECTOS -->
+
+  <!-- ═══════════════════════════════════════════════
+       SECCIÓN 02 — HABILIDADES
+       Fondo alternado (.section-alt) para separación
+       visual sin usar líneas divisorias adicionales.
+  ═══════════════════════════════════════════════ -->
+  <section class="section section-alt" id="habilidades">
+    <div class="section-inner">
+
+      <aside class="section-aside">
+        <span class="section-num">02</span>
+        <span class="section-label">Stack</span>
+      </aside>
+
+      <div class="section-body" data-num="02">
+        <h2 class="section-heading">Habilidades técnicas</h2>
+
+        <!-- Tabla de habilidades: cada .skill-row = categoría + chips -->
+        <div class="skill-table">
+
+          <!-- Los chips (.skill-chips span) se rellenan de negro al hacer hover -->
+          <div class="skill-row">
+            <span class="skill-cat">Lenguajes</span>
+            <div class="skill-chips">
+              <span>Java</span><span>Python</span><span>C++</span>
+              <span>PHP</span><span>HTML</span><span>JavaScript</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <span class="skill-cat">Frameworks</span>
+            <div class="skill-chips">
+              <span>Laravel</span><span>React</span><span>Angular</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <span class="skill-cat">Redes</span>
+            <div class="skill-chips">
+              <span>TCP/IP</span><span>DHCP</span><span>DNS</span>
+              <span>LAN/WAN</span><span>Cisco</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <span class="skill-cat">Datos &amp; OS</span>
+            <div class="skill-chips">
+              <span>SQL</span><span>MySQL</span><span>Windows</span><span>Linux</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <span class="skill-cat">Otras</span>
+            <div class="skill-chips">
+              <span>Soporte técnico</span><span>Word</span><span>Excel</span><span>PowerPoint</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bloque de certificación separado del skill-table -->
+        <div class="cert-block">
+          <span class="meta-key">Certificación</span>
+          <span>Cisco Networking Basics — Cisco Networking Academy</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECCIÓN 03 — PROYECTOS
+       Tarjetas con hover: suben 3px y aparece
+       un borde izquierdo en color acento.
+  ═══════════════════════════════════════════════ -->
   <section class="section" id="proyectos">
-    <div class="container">
-      <div class="section-label">03 — Proyectos</div>
-      <h2 class="section-title">Lo que he construido</h2>
+    <div class="section-inner">
 
-      <div class="projects-grid">
-        <div class="project-card">
-          <div class="project-number">01</div>
-          <h3>Sistema Web con Gestión de Datos</h3>
-          <p>Aplicación web completa con autenticación, panel de administración y operaciones CRUD sobre base de datos relacional.</p>
-          <div class="project-tags">
-            <span>PHP</span><span>Laravel</span><span>MySQL</span><span>HTML/CSS</span>
-          </div>
-        </div>
-        <div class="project-card">
-          <div class="project-number">02</div>
-          <h3>Sitios Web Estáticos</h3>
-          <p>Diseño y maquetación de páginas web informativas y de presentación personal con diseño responsivo y estructura semántica.</p>
-          <div class="project-tags">
-            <span>HTML</span><span>CSS</span><span>Responsive</span>
-          </div>
+      <aside class="section-aside">
+        <span class="section-num">03</span>
+        <span class="section-label">Proyectos</span>
+      </aside>
+
+      <div class="section-body" data-num="03">
+        <h2 class="section-heading">Lo que he construido</h2>
+
+        <div class="project-list">
+
+          <!-- Proyecto 1: sistema web full-stack con Laravel -->
+          <article class="project-item">
+            <span class="project-idx">01</span>
+            <div>
+              <h3>Sistema Web con Gestión de Datos</h3>
+              <p>Aplicación web con autenticación, panel de administración y operaciones CRUD sobre base de datos relacional.</p>
+              <!-- Tecnologías usadas en el proyecto -->
+              <div class="tag-row">
+                <span>PHP</span><span>Laravel</span><span>MySQL</span><span>HTML/CSS</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 2: sitios estáticos responsivos -->
+          <article class="project-item">
+            <span class="project-idx">02</span>
+            <div>
+              <h3>Sitios Web Estáticos</h3>
+              <p>Diseño y maquetación de páginas web informativas con diseño responsivo y estructura semántica.</p>
+              <div class="tag-row">
+                <span>HTML</span><span>CSS</span><span>Responsive</span>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- EXPERIENCIA -->
-  <section class="section section-dark" id="experiencia">
-    <div class="container">
-      <div class="section-label light">04 — Experiencia</div>
-      <h2 class="section-title light">Trayectoria</h2>
 
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-body">
-            <span class="timeline-date">2024 — presente</span>
-            <h3>Asistente Universitario</h3>
-            <p class="timeline-org">Universidad Nacional (UNA)</p>
-            <ul>
+  <!-- ═══════════════════════════════════════════════
+       SECCIÓN 04 — EXPERIENCIA
+       Timeline vertical: .timeline tiene border-left
+       y cada .tl-item::before es el punto del nodo.
+  ═══════════════════════════════════════════════ -->
+  <section class="section section-alt" id="experiencia">
+    <div class="section-inner">
+
+      <aside class="section-aside">
+        <span class="section-num">04</span>
+        <span class="section-label">Experiencia</span>
+      </aside>
+
+      <div class="section-body" data-num="04">
+        <h2 class="section-heading">Trayectoria</h2>
+
+        <!-- Contenedor del timeline: la línea vertical es border-left en CSS -->
+        <div class="timeline">
+
+          <!-- Ítem más reciente primero: trabajo actual en la UNA -->
+          <div class="tl-item">
+            <span class="tl-date">2024 — presente</span>
+            <h3 class="tl-title">Asistente Universitario</h3>
+            <p class="tl-org">Universidad Nacional (UNA)</p>
+            <ul class="tl-list">
               <li>Apoyo en tareas administrativas y coordinación de actividades académicas.</li>
               <li>Gestión y organización de documentación institucional y registros internos.</li>
               <li>Atención directa a estudiantes y colaboración con docentes en proyectos.</li>
             </ul>
           </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-body">
-            <span class="timeline-date">2023 — presente</span>
-            <h3>Bachiller en Ing. Sistemas de Información</h3>
-            <p class="timeline-org">Universidad Nacional (UNA)</p>
+
+          <!-- Formación universitaria en curso -->
+          <div class="tl-item">
+            <span class="tl-date">2023 — presente</span>
+            <h3 class="tl-title">Bachiller en Ing. Sistemas de Información</h3>
+            <p class="tl-org">Universidad Nacional (UNA)</p>
           </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-body">
-            <span class="timeline-date">2022</span>
-            <h3>Bachiller Diversificado</h3>
-            <p class="timeline-org">Colegio Rural Buena Vista</p>
+
+          <!-- Formación secundaria -->
+          <div class="tl-item">
+            <span class="tl-date">2022</span>
+            <h3 class="tl-title">Bachiller Diversificado</h3>
+            <p class="tl-org">Colegio Rural Buena Vista</p>
           </div>
+
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- CHAT IA -->
+
+  <!-- ═══════════════════════════════════════════════
+       SECCIÓN 05 — CHAT IA
+       Asistente conversacional alimentado por la API
+       de Anthropic (Claude Haiku). La clave de API se
+       carga desde config.js. El historial de mensajes
+       se mantiene en memoria durante la sesión.
+  ═══════════════════════════════════════════════ -->
   <section class="section" id="chat">
-    <div class="container">
-      <div class="section-label">05 — IA Chat</div>
-      <h2 class="section-title">Pregúntale a Gemini<br /><span class="accent">sobre mí</span></h2>
-      <p class="chat-desc">Tengo un asistente de IA que conoce todo mi CV. ¡Hazle cualquier pregunta!</p>
+    <div class="section-inner">
 
-      <p class="api-hint">
-          Obtén tu key gratis en
-          <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>.
-          La key se guarda solo en tu navegador.
-        </p>
-      </div>
+      <aside class="section-aside">
+        <span class="section-num">05</span>
+        <span class="section-label">IA</span>
+      </aside>
 
-      <div class="chat-window" id="chatWindow">
-        <div class="chat-messages" id="chatMessages">
-          <div class="chat-msg bot">
-            <span class="msg-avatar">🤖</span>
-            <div class="msg-bubble">¡Hola! Soy el asistente de Dorian. Puedes preguntarme sobre sus habilidades, proyectos, experiencia o disponibilidad. ¿En qué te puedo ayudar?</div>
+      <div class="section-body" data-num="05">
+        <h2 class="section-heading">Pregúntale a la IA</h2>
+        <p class="chat-intro">Un asistente con el contexto de mi CV. Hacé cualquier pregunta sobre mi perfil.</p>
+
+        <div class="chat-box">
+          <!-- Área donde se renderizan los mensajes (llenada por JS) -->
+          <div class="chat-messages" id="chatMessages"></div>
+
+          <!-- Sugerencias de preguntas rápidas -->
+          <div class="chat-suggestions">
+            <button onclick="sendSuggestion(this)">¿Qué tecnologías maneja?</button>
+            <button onclick="sendSuggestion(this)">¿Tiene experiencia laboral?</button>
+            <button onclick="sendSuggestion(this)">¿Qué estudia?</button>
+            <button onclick="sendSuggestion(this)">¿Está disponible?</button>
+          </div>
+
+          <!-- Input de texto + botón de envío -->
+          <!-- onkeydown permite enviar con la tecla Enter -->
+          <div class="chat-input-row">
+            <input id="chatInput" type="text" placeholder="Escribí tu pregunta…"
+              onkeydown="if(event.key==='Enter') sendMessage()" autocomplete="off" />
+            <button class="btn-send" onclick="sendMessage()">→</button>
           </div>
         </div>
-        <div class="chat-suggestions">
-          <button onclick="sendSuggestion(this)">¿Qué tecnologías conoce?</button>
-          <button onclick="sendSuggestion(this)">¿Está disponible para trabajar?</button>
-          <button onclick="sendSuggestion(this)">¿Qué proyectos ha hecho?</button>
-        </div>
-        <div class="chat-input-row">
-          <input type="text" id="chatInput" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter') sendMessage()" />
-          <button class="btn-send" onclick="sendMessage()">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          </button>
-        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECCIÓN 06 — CONTACTO
+       Repite la información de contacto del perfil
+       para facilitar el acceso sin tener que volver
+       al inicio de la página.
+  ═══════════════════════════════════════════════ -->
+  <section class="section section-alt" id="contacto">
+    <div class="section-inner">
+
+      <aside class="section-aside">
+        <span class="section-num">06</span>
+        <span class="section-label">Contacto</span>
+      </aside>
+
+      <div class="section-body" data-num="06">
+        <h2 class="section-heading">Hablemos</h2>
+
+        <ul class="meta-list">
+          <li><span class="meta-key">Email</span><a href="mailto:dorian.alvarez.lopez05@gmail.com">dorian.alvarez.lopez05@gmail.com</a></li>
+          <li><span class="meta-key">Teléfono</span><a href="tel:+50670740718">+506 7074-0718</a></li>
+          <li><span class="meta-key">Ubicación</span><span>Alajuela, Costa Rica</span></li>
+          <li><span class="meta-key">Disponibilidad</span><span>Tiempo parcial · horario flexible</span></li>
+        </ul>
       </div>
 
     </div>
   </section>
 
-  <!-- FOOTER -->
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
   <footer class="footer">
-    <div class="container">
-      <p>© 2025 Dorian Álvarez López · Alajuela, Costa Rica</p>
+    <div class="footer-inner">
+      <span>© 2025 Dorian Álvarez López</span>
       <div class="footer-links">
         <a href="mailto:dorian.alvarez.lopez05@gmail.com">Email</a>
-        <a href="tel:+50670740718">+506 7074-0718</a>
+        <a href="tel:+50670740718">Teléfono</a>
       </div>
     </div>
   </footer>
 
+  <!-- config.js expone CONFIG.ANTHROPIC_API_KEY para el chat -->
   <script src="config.js"></script>
+  <!-- script.js maneja: barra de progreso, scrollspy, fade-in y chat IA -->
   <script src="script.js"></script>
 </body>
 </html>

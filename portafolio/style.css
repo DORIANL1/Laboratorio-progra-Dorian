@@ -1,617 +1,783 @@
-/* ─── RESET & BASE ─────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════
+   PORTAFOLIO — Dorian Álvarez López
+   Estructura: Reset → Variables → Componentes → Animaciones → Responsive
+   Fuentes: Inter (cuerpo) + JetBrains Mono (etiquetas/código)
+═══════════════════════════════════════════════════════════════ */
+
+
+/* ─── RESET ─────────────────────────────────────────────────── */
+/* Elimina márgenes/paddings del navegador y unifica el modelo de caja */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+
+/* ─── VARIABLES GLOBALES ─────────────────────────────────────── */
 :root {
-  --bg: #f5f2eb;
-  --bg-dark: #0e0e0e;
-  --ink: #111111;
-  --ink-light: #555;
-  --accent: #d4500a;
-  --accent2: #f0a500;
-  --mono: 'Space Mono', monospace;
-  --sans: 'Syne', sans-serif;
-  --radius: 4px;
+  /* Fondos: --bg es el principal, --bg-alt alterna secciones,
+     --bg-card es blanco puro para tarjetas de proyectos */
+  --bg:      #f9f9f7;
+  --bg-alt:  #f2f2ef;
+  --bg-card: #ffffff;
+
+  /* Escala de grises para texto (mayor número = más claro) */
+  --ink:     #111111; /* texto principal */
+  --ink-2:   #555555; /* texto secundario */
+  --ink-3:   #999999; /* etiquetas, fechas, placeholders */
+
+  --border:  #e0e0dd; /* bordes sutiles en toda la página */
+  --accent:  #5b60e6; /* indigo: hover, activo, scrollspy, CTA */
+  --green:   #22c55e; /* punto de disponibilidad en el hero */
+
+  --sans:    'Inter', system-ui, sans-serif;
+  --mono:    'JetBrains Mono', monospace;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; font-size: 16px; }
 
 body {
   font-family: var(--sans);
   background: var(--bg);
   color: var(--ink);
-  overflow-x: hidden;
+  line-height: 1.6;
+  /* Mejora el renderizado de fuentes en WebKit/Blink */
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ─── SCROLLBAR ─────────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg-dark); }
-::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+/* Los enlaces heredan el color del contexto por defecto */
+a { color: inherit; }
 
-/* ─── NAV ───────────────────────────────────────────────── */
+
+/* ─── BARRA DE PROGRESO DE SCROLL ────────────────────────────── */
+/* Elemento vacío fijo en la parte superior; JS ajusta su width */
+#progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 200; /* por encima del nav */
+  transition: width 0.08s linear;
+}
+
+
+/* ─── NAVEGACIÓN ─────────────────────────────────────────────── */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 1rem 2rem;
-  background: rgba(245,242,235,0.9);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(0,0,0,0.08);
+  padding: 1.1rem 3rem;
+  /* Fondo semitransparente con blur para efecto frosted-glass */
+  background: rgba(249,249,247,0.93);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
 }
 
-.nav-logo {
+.nav-brand {
   font-family: var(--mono);
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--accent);
-  letter-spacing: 2px;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
 }
 
 .nav-links {
   list-style: none;
-  display: flex; gap: 2rem;
+  display: flex; gap: 2.5rem;
 }
 
 .nav-links a {
-  font-family: var(--mono);
   font-size: 0.78rem;
   text-decoration: none;
-  color: var(--ink-light);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: color 0.2s;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+  transition: color 0.18s;
+  position: relative;
+  padding-bottom: 2px; /* espacio para el subrayado ::after */
 }
-.nav-links a:hover { color: var(--accent); }
 
-/* ─── HERO ──────────────────────────────────────────────── */
+/* Subrayado animado que aparece en hover y cuando el enlace está activo */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 1px;
+  background: var(--accent);
+  /* scaleX(0) → invisible; scaleX(1) → visible. Crece de izquierda a derecha */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--ink); } /* clase .active añadida por scrollspy en JS */
+
+.nav-links a.active::after,
+.nav-links a:hover::after { transform: scaleX(1); }
+
+
+/* ─── HERO ──────────────────────────────────────────────────── */
 .hero {
   min-height: 100vh;
-  display: flex; align-items: center;
-  background: var(--bg-dark);
-  color: #f5f2eb;
-  padding: 6rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* contenido pegado al fondo de la pantalla */
+  padding: 0 3rem 3.5rem;
+  border-bottom: 1px solid var(--border);
   position: relative;
   overflow: hidden;
+  /* Patrón de puntos: 1px de radio, rejilla de 26×26px */
+  background-image: radial-gradient(circle, rgba(0,0,0,0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
-.hero-noise {
-  position: absolute; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-/* Big diagonal accent line */
+/* Overlay que desvanece el dot-grid hacia los bordes del hero */
 .hero::before {
   content: '';
-  position: absolute;
-  top: -100px; right: -100px;
-  width: 600px; height: 600px;
-  border: 1px solid rgba(212,80,10,0.15);
-  border-radius: 50%;
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom,  var(--bg) 0%, transparent 30%),
+    linear-gradient(to top,     var(--bg) 0%, transparent 22%),
+    linear-gradient(to right,   var(--bg) 0%, transparent 20%),
+    linear-gradient(to left,    var(--bg) 0%, transparent 20%);
   pointer-events: none;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  top: 50px; right: 80px;
-  width: 300px; height: 300px;
-  border: 1px solid rgba(212,80,10,0.1);
-  border-radius: 50%;
-  pointer-events: none;
+  z-index: 0;
 }
 
-.hero-content {
-  max-width: 700px;
-  animation: fadeUp 0.8s ease both;
+/* Grid horizontal: nombre+descripción a la izquierda, panel a la derecha */
+.hero-grid {
+  position: relative; z-index: 1; /* por encima del overlay ::before */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 3rem;
+  animation: fadeUp 0.75s ease both;
 }
 
-.hero-tag {
+.hero-inner { flex: 1; max-width: 640px; }
+
+/* Texto pequeño de contexto sobre el nombre */
+.hero-eyebrow {
   font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--accent);
-  letter-spacing: 2px;
-  margin-bottom: 1.2rem;
+  font-size: 0.68rem;
+  color: var(--ink-3);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  display: block;
 }
 
-.hero-title {
-  font-size: clamp(4rem, 12vw, 9rem);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -2px;
-  margin-bottom: 1.5rem;
-}
-
-.hero-title-accent {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--accent);
-}
-
-.hero-sub {
-  font-size: 1.1rem;
-  color: rgba(245,242,235,0.6);
-  line-height: 1.6;
+/* Nombre con tipografía extra-grande y peso ligero */
+.hero-name {
+  /* clamp(mín, preferido, máx) escala el tamaño entre pantallas */
+  font-size: clamp(4rem, 10vw, 8.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
   margin-bottom: 2.5rem;
 }
 
-.hero-badge {
-  position: absolute;
-  bottom: 2.5rem; right: 2.5rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  background: var(--accent);
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  letter-spacing: 1px;
-  animation: pulse 2s ease-in-out infinite;
+/* <em> sin cursiva: solo oscurece el apellido para diferenciarlo */
+.hero-name em {
+  font-style: normal;
+  color: var(--ink-2);
 }
 
-/* ─── BUTTONS ───────────────────────────────────────────── */
-.btn-primary {
+.hero-desc {
+  font-size: 0.93rem;
+  color: var(--ink-2);
+  line-height: 1.85;
+  margin-bottom: 2.5rem;
+}
+
+/* Botón CTA: negro → indigo y desliza a la derecha al hover */
+.cta {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 0.82rem;
-  letter-spacing: 1px;
-  padding: 0.85rem 1.8rem;
-  background: var(--accent);
-  color: white;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 1.5rem;
+  background: var(--ink);
+  color: #fff;
   text-decoration: none;
-  border: none; cursor: pointer;
-  border-radius: var(--radius);
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: background 0.2s, transform 0.2s;
 }
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(212,80,10,0.35);
+.cta:hover { background: var(--accent); transform: translateX(4px); }
+
+/* Panel lateral: aparece con 150ms de retraso respecto al hero-inner */
+.hero-side {
+  flex-shrink: 0;
+  width: 210px;
+  animation: fadeUp 0.75s 0.15s ease both;
 }
 
-/* ─── SECTIONS ──────────────────────────────────────────── */
-.section { padding: 6rem 0; }
-.section-dark { background: var(--bg-dark); color: #f5f2eb; }
-.container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+.hero-panel {
+  border: 1px solid var(--border);
+  /* Fondo semitransparente para que se vea el dot-grid detrás */
+  background: rgba(249,249,247,0.85);
+  backdrop-filter: blur(10px);
+  padding: 1rem 1.2rem;
+}
 
-.section-label {
+/* Cada fila del panel: etiqueta arriba, valor abajo */
+.hp-row {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.hp-row:last-child { border-bottom: none; }
+
+.hp-key {
   font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 3px;
-  color: var(--accent);
+  font-size: 0.55rem;
+  color: var(--ink-3);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  display: block;
+  margin-bottom: 0.22rem;
 }
-.section-label.light { color: var(--accent2); }
 
-.section-title {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 3rem;
+.hp-val {
+  font-size: 0.8rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
-.section-title.light { color: #f5f2eb; }
-.accent { color: var(--accent); }
 
-/* ─── ABOUT ─────────────────────────────────────────────── */
-.about-grid {
+/* Punto verde de disponibilidad */
+.pulse {
+  width: 7px; height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+}
+/* Anillo exterior que se expande y desvanece en loop */
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px; /* 4px más grande que el punto */
+  border-radius: 50%;
+  background: rgba(34,197,94,0.25);
+  animation: pulseRing 1.8s ease-out infinite;
+}
+
+/* Flecha inferior que rebota verticalmente */
+.scroll-hint {
+  position: relative; z-index: 1;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--ink-3);
+  text-align: center;
+  margin-top: 3.5rem;
+  animation: bounce 2.5s ease-in-out infinite;
+  letter-spacing: 0.05em;
+}
+
+
+/* ─── SECCIONES ──────────────────────────────────────────────── */
+.section {
+  padding: 5.5rem 3rem;
+  border-bottom: 1px solid var(--border);
+}
+/* Fondo alternado para separar visualmente secciones consecutivas */
+.section-alt { background: var(--bg-alt); }
+
+/* Layout de dos columnas: 120px etiqueta | resto contenido */
+.section-inner {
+  max-width: 860px;
+  margin: 0 auto; /* centra el contenido en pantallas anchas */
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+  grid-template-columns: 120px 1fr;
+  gap: 4rem;
   align-items: start;
 }
 
-.about-text h2 {
-  font-size: 2rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
+/* Columna izquierda con número y etiqueta de la sección */
+.section-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-top: 0.4rem;
 }
 
-.about-text p {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--ink-light);
-  margin-bottom: 1rem;
-}
-
-.about-pills {
-  display: flex; flex-wrap: wrap; gap: 0.5rem;
-  margin-top: 1.5rem;
-}
-
-.pill {
+.section-num,
+.section-label {
   font-family: var(--mono);
-  font-size: 0.75rem;
-  padding: 0.4rem 0.8rem;
-  background: rgba(0,0,0,0.06);
-  border-radius: 999px;
-}
-
-.about-card {
-  background: var(--ink);
-  color: #f5f2eb;
-  padding: 2rem;
-  border-radius: var(--radius);
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  line-height: 2;
-  border-left: 3px solid var(--accent);
-}
-.card-line { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.cl-key { color: var(--accent2); }
-.cl-val { color: #a8d8a8; }
-.cl-bool { color: #89cff0; }
-
-/* ─── SKILLS ─────────────────────────────────────────────── */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.skill-block {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-}
-
-.skill-block h3 {
-  font-size: 0.9rem;
-  color: rgba(245,242,235,0.6);
-  margin-bottom: 1rem;
-  font-weight: 600;
+  font-size: 0.6rem;
+  color: var(--ink-3);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 1px;
 }
 
-.skill-tags {
-  display: flex; flex-wrap: wrap; gap: 0.4rem;
+/* Número decorativo de fondo: lee el atributo data-num del elemento HTML */
+.section-body {
+  position: relative; /* necesario para posicionar el ::before */
 }
-
-.skill-tags span {
+.section-body::before {
+  content: attr(data-num); /* toma el valor de data-num="01", "02", etc. */
+  position: absolute;
+  top: -2.5rem;
+  right: 0;
   font-family: var(--mono);
-  font-size: 0.75rem;
-  padding: 0.3rem 0.7rem;
-  background: rgba(212,80,10,0.15);
-  border: 1px solid rgba(212,80,10,0.3);
-  border-radius: var(--radius);
-  color: #f5b08a;
-}
-
-.cert-badge {
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  background: rgba(240,165,0,0.1);
-  border: 1px solid rgba(240,165,0,0.3);
-  color: var(--accent2);
-  padding: 1rem 1.5rem;
-  border-radius: var(--radius);
-  text-align: center;
-}
-
-/* ─── PROJECTS ───────────────────────────────────────────── */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-.project-card {
-  border: 1px solid rgba(0,0,0,0.1);
-  border-radius: var(--radius);
-  padding: 2rem;
-  position: relative;
-  transition: transform 0.2s, box-shadow 0.2s;
-  background: white;
-}
-.project-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
-}
-
-.project-number {
-  font-family: var(--mono);
-  font-size: 3rem;
+  font-size: 9rem;
   font-weight: 700;
-  color: rgba(0,0,0,0.06);
-  position: absolute;
-  top: 1rem; right: 1.5rem;
+  color: rgba(0,0,0,0.032); /* casi invisible, solo efecto de textura */
+  line-height: 1;
+  pointer-events: none; /* no interfiere con clics */
+  user-select: none;    /* no se puede seleccionar el texto decorativo */
+  z-index: 0;
+}
+/* Todos los hijos directos flotan sobre el número decorativo */
+.section-body > * { position: relative; z-index: 1; }
+
+.section-heading {
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.75rem;
+  line-height: 1.2;
 }
 
-.project-card h3 {
-  font-size: 1.2rem;
-  font-weight: 800;
-  margin-bottom: 0.8rem;
-  line-height: 1.3;
+/* Párrafos de contenido dentro de secciones */
+.section-body > p {
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  line-height: 1.85;
+  margin-bottom: 1rem;
+  max-width: 540px; /* limita el ancho para mejor legibilidad */
 }
+.section-body > p:last-of-type { margin-bottom: 0; }
+.section-body strong { color: var(--ink); font-weight: 500; }
 
-.project-card p {
-  font-size: 0.9rem;
-  color: var(--ink-light);
-  line-height: 1.6;
-  margin-bottom: 1.2rem;
-}
 
-.project-tags {
-  display: flex; flex-wrap: wrap; gap: 0.4rem;
-}
-.project-tags span {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  padding: 0.25rem 0.6rem;
-  background: rgba(212,80,10,0.08);
-  color: var(--accent);
-  border-radius: var(--radius);
-  border: 1px solid rgba(212,80,10,0.2);
-}
-
-/* ─── TIMELINE ───────────────────────────────────────────── */
-.timeline { position: relative; padding-left: 2rem; }
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 8px; bottom: 8px;
-  width: 1px;
-  background: rgba(255,255,255,0.1);
-}
-
-.timeline-item {
-  position: relative;
-  padding-bottom: 2.5rem;
-}
-
-.timeline-dot {
-  position: absolute;
-  left: -2.4rem; top: 6px;
-  width: 10px; height: 10px;
-  background: var(--accent);
-  border-radius: 50%;
-  border: 2px solid var(--bg-dark);
-}
-
-.timeline-date {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--accent2);
-  letter-spacing: 1px;
-  display: block;
-  margin-bottom: 0.4rem;
-}
-
-.timeline-body h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #f5f2eb;
-  margin-bottom: 0.2rem;
-}
-
-.timeline-org {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: rgba(245,242,235,0.4);
-  margin-bottom: 0.7rem;
-}
-
-.timeline-body ul {
+/* ─── LISTA DE METADATOS (Perfil y Contacto) ─────────────────── */
+/* Formato clave:valor en dos columnas con líneas separadoras */
+.meta-list {
   list-style: none;
-  padding: 0;
-}
-.timeline-body li {
-  font-size: 0.9rem;
-  color: rgba(245,242,235,0.65);
-  line-height: 1.6;
-  padding-left: 1rem;
-  position: relative;
-  margin-bottom: 0.3rem;
-}
-.timeline-body li::before {
-  content: '→';
-  position: absolute; left: 0;
-  color: var(--accent);
-  font-size: 0.75rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
 }
 
-/* ─── CHAT ───────────────────────────────────────────────── */
-.chat-desc {
-  font-size: 1rem;
-  color: var(--ink-light);
-  margin-bottom: 2rem;
+.meta-list li {
+  display: grid;
+  grid-template-columns: 105px 1fr; /* columna fija para la clave */
+  gap: 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+  align-items: baseline;
+  /* Pequeño desplazamiento a la derecha al hacer hover */
+  transition: padding-left 0.18s;
+}
+.meta-list li:hover { padding-left: 0.4rem; }
+
+/* Etiqueta de la fila en monoespaciado y mayúsculas */
+.meta-key {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--ink-3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.meta-list a {
+  text-decoration: none;
+  color: var(--ink-2);
+  transition: color 0.18s;
+}
+.meta-list a:hover { color: var(--accent); }
+
+
+/* ─── HABILIDADES ────────────────────────────────────────────── */
+.skill-table { border-top: 1px solid var(--border); }
+
+/* Cada fila: categoría a la izquierda, chips a la derecha */
+.skill-row {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.skill-cat {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  padding-top: 0.2rem;
+}
+
+.skill-chips {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+
+/* Chip individual: borde → relleno negro al hacer hover */
+.skill-chips span {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--ink-2);
+  border: 1px solid var(--border);
+  padding: 0.22rem 0.65rem;
+  letter-spacing: 0.02em;
+  cursor: default;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+.skill-chips span:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+/* Bloque de certificación al pie de la sección de habilidades */
+.cert-block {
+  display: flex;
+  gap: 1.5rem;
+  align-items: baseline;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.83rem;
+  color: var(--ink-2);
+}
+
+
+/* ─── PROYECTOS ──────────────────────────────────────────────── */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Tarjeta de proyecto: fondo blanco sobre el bg grisáceo de la sección */
+.project-item {
+  display: grid;
+  grid-template-columns: 36px 1fr; /* número índice + contenido */
+  gap: 1.25rem;
+  padding: 1.5rem 1.5rem 1.5rem 1.25rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid transparent; /* se tiñe de acento en hover */
+  background: var(--bg-card);
+  transition: transform 0.22s ease, border-left-color 0.22s, box-shadow 0.22s;
+  cursor: default;
+}
+/* Hover: sube, aparece borde izquierdo acento y sombra suave */
+.project-item:hover {
+  transform: translateY(-3px);
+  border-left-color: var(--accent);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.07);
+}
+
+/* Número de índice del proyecto (01, 02…) */
+.project-idx {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--ink-3);
+  letter-spacing: 0.1em;
+  padding-top: 0.3rem;
+}
+
+.project-item h3 {
+  font-size: 0.93rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.project-item p {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  line-height: 1.75;
+  margin-bottom: 0.75rem;
   max-width: 500px;
 }
 
-.api-key-box {
-  background: white;
-  border: 1px solid rgba(0,0,0,0.1);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  max-width: 600px;
+/* Etiquetas de tecnologías del proyecto */
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tag-row span {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--ink-3);
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.5rem;
 }
 
-.api-key-box label {
+
+/* ─── TIMELINE DE EXPERIENCIA ────────────────────────────────── */
+/* La línea vertical es el border-left del contenedor */
+.timeline {
+  border-left: 1px solid var(--border);
+  padding-left: 1.75rem;
+}
+
+.tl-item {
+  position: relative; /* necesario para posicionar el ::before (nodo) */
+  padding-bottom: 2.25rem;
+}
+.tl-item:last-child { padding-bottom: 0; }
+
+/* Nodo circular en la línea vertical del timeline */
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -1.75rem; /* alineado con la línea (border-left del .timeline) */
+  top: 0.5rem;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--ink-3);
+  transform: translateX(-50%); /* centra el punto sobre la línea */
+  transition: background 0.18s, border-color 0.18s;
+}
+/* Nodo se colorea con el acento al hover del ítem */
+.tl-item:hover::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.tl-date {
   font-family: var(--mono);
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.62rem;
+  color: var(--ink-3);
+  letter-spacing: 0.08em;
   display: block;
+  margin-bottom: 0.5rem;
+}
+
+.tl-title {
+  font-size: 0.93rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.tl-org {
+  font-size: 0.8rem;
+  color: var(--ink-3);
   margin-bottom: 0.8rem;
-  letter-spacing: 1px;
 }
 
-.api-key-row {
-  display: flex; gap: 0.5rem;
+/* Lista de responsabilidades con guión como viñeta */
+.tl-list { list-style: none; }
+.tl-list li {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  line-height: 1.75;
+  padding-left: 1.2rem;
+  position: relative;
+  margin-bottom: 0.2rem;
+}
+.tl-list li::before {
+  content: '—';
+  position: absolute; left: 0;
+  color: var(--ink-3);
+  font-size: 0.7rem;
+  top: 0.1em;
 }
 
-.api-key-row input {
-  flex: 1;
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  padding: 0.6rem 1rem;
-  border: 1px solid rgba(0,0,0,0.15);
-  border-radius: var(--radius);
-  outline: none;
-  background: #fafafa;
-}
-.api-key-row input:focus { border-color: var(--accent); }
 
-.api-hint {
-  font-size: 0.78rem;
-  color: var(--ink-light);
-  margin-top: 0.7rem;
-}
-.api-hint a { color: var(--accent); }
-
-.chat-window {
-  background: white;
-  border: 1px solid rgba(0,0,0,0.1);
-  border-radius: var(--radius);
-  overflow: hidden;
-  max-width: 700px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+/* ─── CHAT IA ────────────────────────────────────────────────── */
+.chat-intro {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+  max-width: 460px;
 }
 
+/* Contenedor del chat con fondo blanco (contrasta con la sección blanca) */
+.chat-box {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+/* Área de mensajes con scroll vertical cuando se supera la altura máxima */
 .chat-messages {
-  padding: 1.5rem;
-  min-height: 260px;
-  max-height: 380px;
+  padding: 1.25rem;
+  min-height: 220px;
+  max-height: 320px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.7rem;
 }
 
-.chat-msg {
-  display: flex;
-  gap: 0.7rem;
-  align-items: flex-start;
-}
+/* Mensaje: etiqueta + burbuja; .user invierte el orden (flex-direction: row-reverse) */
+.chat-msg { display: flex; gap: 0.6rem; align-items: flex-start; }
 .chat-msg.user { flex-direction: row-reverse; }
 
-.msg-avatar {
-  font-size: 1.2rem;
+/* Etiqueta "AI" o "TÚ" a la izquierda/derecha del mensaje */
+.msg-label {
+  font-family: var(--mono);
+  font-size: 0.57rem;
+  color: var(--ink-3);
+  letter-spacing: 0.08em;
   flex-shrink: 0;
+  padding-top: 0.45rem;
+  min-width: 26px;
 }
 
+/* Burbuja del bot (claro) vs del usuario (negro) */
 .msg-bubble {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  padding: 0.7rem 1rem;
-  border-radius: 12px;
+  font-size: 0.83rem;
+  line-height: 1.65;
+  padding: 0.6rem 0.85rem;
   max-width: 80%;
+  border: 1px solid var(--border);
+  background: var(--bg);
 }
-
-.chat-msg.bot .msg-bubble {
-  background: #f0f0f0;
-  color: var(--ink);
-}
-
 .chat-msg.user .msg-bubble {
-  background: var(--accent);
-  color: white;
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
 }
 
+/* Botones de preguntas sugeridas */
 .chat-suggestions {
-  padding: 0 1.5rem 1rem;
-  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  display: flex; flex-wrap: wrap; gap: 0.35rem;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--border);
 }
 .chat-suggestions button {
   font-family: var(--mono);
-  font-size: 0.72rem;
-  padding: 0.4rem 0.8rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.03em;
+  padding: 0.28rem 0.65rem;
   background: transparent;
-  border: 1px solid rgba(0,0,0,0.15);
-  border-radius: 999px;
+  border: 1px solid var(--border);
   cursor: pointer;
-  transition: all 0.15s;
-  color: var(--ink-light);
+  color: var(--ink-2);
+  transition: border-color 0.15s, color 0.15s;
 }
 .chat-suggestions button:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 
+/* Fila inferior: campo de texto + botón de envío */
 .chat-input-row {
   display: flex;
-  border-top: 1px solid rgba(0,0,0,0.08);
+  border-top: 1px solid var(--border);
 }
 
 .chat-input-row input {
   flex: 1;
   font-family: var(--sans);
-  font-size: 0.9rem;
-  padding: 1rem 1.2rem;
+  font-size: 0.83rem;
+  padding: 0.8rem 1rem;
   border: none; outline: none;
   background: transparent;
-}
-
-.btn-send {
-  padding: 0 1.2rem;
-  background: var(--accent);
-  border: none; cursor: pointer;
-  color: white;
+  color: var(--ink);
   transition: background 0.2s;
 }
-.btn-send:hover { background: #b83d00; }
+.chat-input-row input::placeholder { color: var(--ink-3); }
+/* Tinte muy sutil del acento al enfocar el campo */
+.chat-input-row input:focus { background: rgba(91,96,230,0.03); }
 
-/* Loading dots */
+.btn-send {
+  padding: 0 1rem;
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--border);
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: 1rem;
+  transition: color 0.15s;
+}
+.btn-send:hover { color: var(--accent); }
+
+/* Tres puntos animados que indican que la IA está generando respuesta */
 .typing-dots span {
   display: inline-block;
-  width: 6px; height: 6px;
-  background: var(--ink-light);
+  width: 4px; height: 4px;
+  background: var(--ink-3);
   border-radius: 50%;
   animation: blink 1.2s ease-in-out infinite;
   margin: 0 2px;
+  vertical-align: middle;
 }
+/* Desfase de animación para efecto de ola */
 .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
 .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
 
-/* ─── FOOTER ─────────────────────────────────────────────── */
+
+/* ─── FOOTER ─────────────────────────────────────────────────── */
 .footer {
-  background: var(--bg-dark);
-  color: rgba(245,242,235,0.4);
-  padding: 2.5rem 0;
-  font-family: var(--mono);
-  font-size: 0.8rem;
+  padding: 2rem 3rem;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
 }
-.footer .container {
+
+.footer-inner {
+  max-width: 860px;
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  color: var(--ink-3);
+  letter-spacing: 0.08em;
 }
-.footer-links {
-  display: flex; gap: 1.5rem;
-}
+
+.footer-links { display: flex; gap: 2rem; }
 .footer-links a {
-  color: rgba(245,242,235,0.4);
   text-decoration: none;
-  transition: color 0.2s;
+  color: var(--ink-3);
+  transition: color 0.18s;
 }
 .footer-links a:hover { color: var(--accent); }
 
-/* ─── ANIMATIONS ─────────────────────────────────────────── */
+
+/* ─── ANIMACIONES ────────────────────────────────────────────── */
+
+/* Entrada desde abajo con fade: usada en hero y elementos de scroll */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(22px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(212,80,10,0.4); }
-  50%       { box-shadow: 0 0 0 8px rgba(212,80,10,0); }
-}
-
+/* Parpadeo para los tres puntos del indicador de escritura */
 @keyframes blink {
-  0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
-  40%           { opacity: 1;   transform: scale(1); }
+  0%, 80%, 100% { opacity: 0.2; }
+  40%           { opacity: 1; }
 }
 
-/* ─── RESPONSIVE ─────────────────────────────────────────── */
-@media (max-width: 700px) {
+/* Anillo del punto verde: se expande hacia afuera y desaparece */
+@keyframes pulseRing {
+  0%   { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Rebote suave para la flecha de scroll del hero */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0);   opacity: 0.45; }
+  50%       { transform: translateY(6px); opacity: 0.85; }
+}
+
+
+/* ─── RESPONSIVE (≤ 720px) ───────────────────────────────────── */
+@media (max-width: 720px) {
+
+  /* Ocultar links del nav en móvil (sin hamburguesa, espacio limitado) */
+  .nav { padding: 1rem 1.5rem; }
   .nav-links { display: none; }
 
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
+  /* Hero en columna única: panel debajo del nombre */
+  .hero { padding: 0 1.5rem 3rem; }
+  .hero-grid { flex-direction: column; align-items: flex-start; gap: 2rem; }
+  .hero-side { width: 100%; }
+  /* Panel en 2 columnas para aprovechar el ancho completo */
+  .hero-panel { display: grid; grid-template-columns: 1fr 1fr; }
+  .hp-row { border-bottom: none; padding-right: 1rem; }
+  .hp-row:nth-child(odd) { border-right: 1px solid var(--border); }
 
-  .hero-title { font-size: 4rem; }
-  .hero-badge { display: none; }
+  /* Secciones en columna única (eliminamos la columna de etiqueta lateral) */
+  .section { padding: 4rem 1.5rem; }
+  .section-inner { grid-template-columns: 1fr; gap: 1.25rem; }
+  /* Etiqueta y número de sección en fila horizontal */
+  .section-aside { flex-direction: row; gap: 0.5rem; }
+  /* Reducir el número decorativo de fondo en móvil */
+  .section-body::before { font-size: 5.5rem; top: -1.5rem; }
 
-  .footer .container { flex-direction: column; text-align: center; }
+  /* Lista de metadatos y skills en columna única (etiqueta arriba, valor abajo) */
+  .meta-list li,
+  .skill-row { grid-template-columns: 1fr; gap: 0.3rem; }
+
+  .footer { padding: 1.5rem; }
 }
